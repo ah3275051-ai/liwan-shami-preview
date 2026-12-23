@@ -269,6 +269,11 @@
 
   /* ---------- menu ---------- */
   .menu { background: var(--ink-2); }
+  .menu__illustrative-note {
+    margin: 0 0 1.4rem; padding: .65rem .85rem;
+    border-inline-start: 3px solid var(--gold); border-radius: 6px;
+    background: rgba(217,162,74,.08); color: var(--cream-2); font-size: .875rem; line-height: 1.6;
+  }
   .menu-group + .menu-group { margin-top: clamp(1.75rem, 4.5vw, 2.5rem); }
   .menu-group__head {
     display: flex; align-items: center; gap: .65rem;
@@ -508,23 +513,25 @@
         <p class="sec__lead">ساندوتشات ووجبات وأطباق شامية، كلها بتتعمل في المحل.</p>
       </div>
 
+      <p class="menu__illustrative-note">صور الأطباق الحالية توضيحية للتصميم، وتتبدل بصور المطعم بعد موافقة صاحبه.</p>
+
       <div class="menu-group">
         <div class="menu-group__head"><h3>ساندوتشات</h3><span class="menu-group__count">٥ أصناف</span></div>
         <div class="menu-group__grid">
-          <article class="dish"><div class="dish__body"><div class="dish__row"><span class="dish__name">شاورما</span></div></div></article>
-          <article class="dish"><div class="dish__body"><div class="dish__row"><span class="dish__name">كبدة</span></div></div></article>
-          <article class="dish"><div class="dish__body"><div class="dish__row"><span class="dish__name">سجق</span></div></div></article>
-          <article class="dish"><div class="dish__body"><div class="dish__row"><span class="dish__name">فاهيتا</span></div></div></article>
-          <article class="dish"><div class="dish__body"><div class="dish__row"><span class="dish__name">بطاطس</span></div></div></article>
+          <article class="dish"><div class="dish__media"><img src="shawarma.jpg" alt="صورة توضيحية لشاورما دجاج على الطريقة الشامية" loading="lazy" decoding="async"></div><div class="dish__body"><div class="dish__row"><span class="dish__name">شاورما</span></div></div></article>
+          <article class="dish"><div class="dish__media"><img src="kebda.jpg" alt="صورة توضيحية لسندوتش كبدة إسكندراني" loading="lazy" decoding="async"></div><div class="dish__body"><div class="dish__row"><span class="dish__name">كبدة</span></div></div></article>
+          <article class="dish"><div class="dish__media"><img src="sausage.jpg" alt="صورة توضيحية لسندوتش سجق على الطريقة الشامية" loading="lazy" decoding="async"></div><div class="dish__body"><div class="dish__row"><span class="dish__name">سجق</span></div></div></article>
+          <article class="dish"><div class="dish__media"><img src="fajita.jpg" alt="صورة توضيحية لسندوتش فاهيتا دجاج" loading="lazy" decoding="async"></div><div class="dish__body"><div class="dish__row"><span class="dish__name">فاهيتا</span></div></div></article>
+          <article class="dish"><div class="dish__media"><img src="fries.jpg" alt="صورة توضيحية لطبق بطاطس مقلية" loading="lazy" decoding="async"></div><div class="dish__body"><div class="dish__row"><span class="dish__name">بطاطس</span></div></div></article>
         </div>
       </div>
 
       <div class="menu-group">
         <div class="menu-group__head"><h3>وجبات وأطباق</h3><span class="menu-group__count">٣ أصناف</span></div>
         <div class="menu-group__grid">
-          <article class="dish"><div class="dish__body"><div class="dish__row"><span class="dish__name">كريسبي</span></div><p class="dish__desc">٤ قطع مع بطاطس</p></div></article>
-          <article class="dish"><div class="dish__body"><div class="dish__row"><span class="dish__name">فراخ مشوية</span></div></div></article>
-          <article class="dish"><div class="dish__body"><div class="dish__row"><span class="dish__name">فتة شامية</span></div></div></article>
+          <article class="dish"><div class="dish__media"><img src="crispy.jpg" alt="صورة توضيحية لوجبة كريسبي مع بطاطس" loading="lazy" decoding="async"></div><div class="dish__body"><div class="dish__row"><span class="dish__name">كريسبي</span></div><p class="dish__desc">٤ قطع مع بطاطس</p></div></article>
+          <article class="dish"><div class="dish__media"><img src="grilled-chicken.jpg" alt="صورة توضيحية لنصف فرخة مشوية على الفحم" loading="lazy" decoding="async"></div><div class="dish__body"><div class="dish__row"><span class="dish__name">فراخ مشوية</span></div></div></article>
+          <article class="dish"><div class="dish__media"><img src="fatteh.jpg" alt="صورة توضيحية لفتة شامية" loading="lazy" decoding="async"></div><div class="dish__body"><div class="dish__row"><span class="dish__name">فتة شامية</span></div></div></article>
         </div>
       </div>
 
