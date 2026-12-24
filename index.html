@@ -11,8 +11,15 @@
 <meta property="og:title" content="مطعم الليوان الشامي | العامرية، الإسكندرية">
 <meta property="og:description" content="الطعم الشامي على أصوله. شاورما، كبدة، سجق، فاهيتا وفتة شامية في العامرية.">
 <meta property="og:locale" content="ar_EG">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1210'/%3E%3Cpath d='M18 50V30a14 14 0 0 1 28 0v20' fill='none' stroke='%23D9A24A' stroke-width='3'/%3E%3Cpath d='M32 24v26' stroke='%23A3231C' stroke-width='3'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://ah3275051-ai.github.io/liwan-shami-preview/preview-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="مطعم الليوان الشامي، العامرية، الإسكندرية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ah3275051-ai.github.io/liwan-shami-preview/preview-card.jpg">
+<meta name="twitter:image:alt" content="مطعم الليوان الشامي، العامرية، الإسكندرية">
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -104,8 +111,22 @@ border-bottom: 1px solid rgba(217,162,74,.22);
 display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 min-height: 60px;
 }
-.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
-.brand svg { flex: none; }
+.brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
+.brand__badge {
+  flex: none; width: 52px; height: 52px; display: grid; place-items: center;
+  padding: 3px; border-radius: 14px;
+  background: linear-gradient(145deg, #30211c, #1A1210);
+  border: 1px solid rgba(217,162,74,.72);
+  box-shadow: 0 3px 12px rgba(0,0,0,.28), inset 0 0 0 1px rgba(217,162,74,.12);
+}
+.brand__badge img { display: block; width: 44px; height: auto; aspect-ratio: 1; border-radius: 3px; }
+@media (max-width: 360px) {
+  .brand__badge { width: 46px; height: 46px; padding: 2px; }
+  .brand__badge img { width: 40px; }
+  .brand__name { font-size: .92rem; }
+  .brand__name small { font-size: .66rem; }
+  .top__in { gap: .5rem; }
+}
 .brand__name {
 font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1rem;
 letter-spacing: .01em; color: var(--text-bright);
@@ -135,6 +156,18 @@ mask-image: linear-gradient(180deg, rgba(0,0,0,.55), transparent 70%);
 -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.55), transparent 70%);
 }
 .hero__in { position: relative; text-align: center; }
+.hero__brand {
+display: flex; align-items: center; justify-content: center; gap: clamp(.75rem, 3vw, 1.25rem);
+width: max-content; max-width: 100%; margin: 0 auto;
+}
+.hero__badge {
+flex: none; width: 112px; height: 112px; padding: 9px; display: grid; place-items: center;
+border-radius: 24px; border: 1px solid rgba(217,162,74,.78);
+background: linear-gradient(145deg, #30211c, #1A1210);
+box-shadow: 0 8px 24px rgba(0,0,0,.3), inset 0 0 0 1px rgba(217,162,74,.12);
+}
+.hero__badge img { display: block; width: 89px; height: 89px; aspect-ratio: 1; border-radius: 3px; }
+.hero__brand h1 { text-align: right; margin: 0; }
 .eyebrow {
 display: inline-flex; align-items: center; gap: .5rem;
 font-size: .78rem; font-weight: 600; letter-spacing: .04em;
@@ -144,8 +177,8 @@ padding: .3rem .8rem; margin-bottom: 1.1rem;
 background: rgba(217,162,74,.07);
 }
 .hero h1 {
-font-size: clamp(2.2rem, 11vw, 4.2rem);
-font-weight: 900; color: var(--text-bright); letter-spacing: 0; line-height: 1.26;
+font-size: clamp(2.05rem, 9.5vw, 3.8rem);
+font-weight: 900; color: var(--text-bright); letter-spacing: 0; line-height: 1.22;
 }
 .hero h1 em {
 display: block; font-style: normal;
@@ -200,12 +233,16 @@ margin-bottom: .45rem;
 .offer {
 position: relative; background: var(--paper);
 border: 1px solid rgba(107,74,18,.16);
-border-radius: var(--r-arch);
-padding: clamp(1.6rem, 6vw, 2.2rem) clamp(1.1rem, 4vw, 1.5rem) 1.4rem;
+border-radius: var(--r-arch); overflow: hidden;
+padding: 0;
 text-align: center;
 box-shadow: var(--shadow-sm);
 display: flex; flex-direction: column; align-items: center;
 }
+.offer__media { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream-2); border-bottom: 1px solid rgba(107,74,18,.16); }
+.offer__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.offer__content { width: 100%; padding: clamp(1.15rem, 4vw, 1.5rem) clamp(1.1rem, 4vw, 1.5rem) 1.4rem; display: flex; flex-direction: column; align-items: center; }
+.offer__price { margin-top: .05rem; }
 .offer__price {
 font-family: "Cairo", sans-serif; font-weight: 900;
 font-size: clamp(2.6rem, 13vw, 3.4rem); line-height: 1;
@@ -361,11 +398,6 @@ html { scroll-behavior: auto; }
     );
   }
   .theme-dark .note { color: var(--muted); }
-  .menu__illustrative-note {
-    margin: 0 0 1.4rem; padding: .65rem .85rem;
-    border-inline-start: 3px solid var(--gold); border-radius: 6px;
-    background: rgba(217,162,74,.08); color: var(--cream-2); font-size: .875rem; line-height: 1.6;
-  }
   .menu-group + .menu-group {
     margin-top: clamp(1.75rem, 4.5vw, 2.5rem);
   }
@@ -504,11 +536,7 @@ html { scroll-behavior: auto; }
 <header class="top">
   <div class="wrap top__in">
     <a class="brand" href="#top" aria-label="مطعم الليوان الشامي">
-      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M14 52V30a18 18 0 0 1 36 0v22" fill="none" stroke="#D9A24A" stroke-width="3" stroke-linecap="round"/>
-        <path d="M32 22v30" stroke="#A3231C" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="32" cy="16" r="3" fill="#D9A24A"/>
-      </svg>
+      <span class="brand__badge"><img src="logo.png" alt="" width="44" height="44"></span>
       <span class="brand__name">الليوان الشامي<small>العامرية، الإسكندرية</small></span>
     </a>
     <a class="top__call" href="tel:+201282888872" aria-label="اتصل على 01282888872">
@@ -522,7 +550,10 @@ html { scroll-behavior: auto; }
     <div class="hero__arches" aria-hidden="true"></div>
     <div class="wrap hero__in">
       <span class="eyebrow">شاورما وكبدة على الطريقة الشامية</span>
-      <h1>الليوان<em>الشامي</em></h1>
+        <div class="hero__brand">
+          <span class="hero__badge"><img src="logo.png" alt="" width="89" height="89"></span>
+          <h1>الليوان<em>الشامي</em></h1>
+        </div>
       <p class="hero__tag">الطعم الشامي على أصوله، من أول ساندوتش كبدة لحد فتة الشام.</p>
       <p class="hero__addr">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -554,43 +585,51 @@ html { scroll-behavior: auto; }
       <div class="sec__head">
         <span class="kicker">عروض</span>
         <h2 id="offers-title">عروض الليوان الشامي</h2>
-        <p class="sec__lead">العروض اللي المطعم بينزّلها على صفحته، بسعرها زي ما هو.</p>
       </div>
       <div class="offer-grid">
         <article class="offer">
-          <div class="offer__price">90</div>
-          <div class="offer__cur">جنيه</div>
-          <h3 class="offer__name">عرض الأربع ساندوتشات</h3>
-          <ul class="offer__list">
-            <li>٢ ساندوتش بطاطس</li>
-            <li>ساندوتش كبدة</li>
-            <li>ساندوتش سجق</li>
-          </ul>
+          <div class="offer__media"><img src="offer-90.jpg" alt="صورة توضيحية لأربع ساندوتشات بطاطس وكبدة وسجق" loading="lazy" decoding="async" width="960" height="720"></div>
+          <div class="offer__content">
+            <div class="offer__price">90</div>
+            <div class="offer__cur">جنيه</div>
+            <h3 class="offer__name">عرض الأربع ساندوتشات</h3>
+            <ul class="offer__list">
+              <li>٢ ساندوتش بطاطس</li>
+              <li>ساندوتش كبدة</li>
+              <li>ساندوتش سجق</li>
+            </ul>
+          </div>
         </article>
         <article class="offer">
-          <div class="offer__price">100</div>
-          <div class="offer__cur">جنيه</div>
-          <h3 class="offer__name">تلاتة على اختيارك</h3>
-          <ul class="offer__list">
-            <li>ساندوتش كبدة</li>
-            <li>ساندوتش سجق</li>
-            <li>ساندوتش فاهيتا</li>
-            <li>علبة تومية</li>
-          </ul>
+          <div class="offer__media"><img src="offer-100.jpg" alt="صورة توضيحية لساندوتشات كبدة وسجق وفاهيتا مع تومية" loading="lazy" decoding="async" width="960" height="720"></div>
+          <div class="offer__content">
+            <div class="offer__price">100</div>
+            <div class="offer__cur">جنيه</div>
+            <h3 class="offer__name">تلاتة على اختيارك</h3>
+            <ul class="offer__list">
+              <li>ساندوتش كبدة</li>
+              <li>ساندوتش سجق</li>
+              <li>ساندوتش فاهيتا</li>
+              <li>علبة تومية</li>
+            </ul>
+          </div>
         </article>
         <article class="offer offer--featured">
-          <div class="offer__price">120</div>
-          <div class="offer__cur">جنيه</div>
-          <div class="offer__was">بدل 160 جنيه</div>
-          <h3 class="offer__name">عرض القرمشة</h3>
-          <ul class="offer__list">
-            <li>٤ قطع فراخ كريسبي</li>
-            <li>بطاطس</li>
-            <li>تومية عادية وتومية سبايسي</li>
-          </ul>
+          <div class="offer__media"><img src="crispy.jpg" alt="صورة توضيحية لأربع قطع فراخ كريسبي مع بطاطس" loading="lazy" decoding="async" width="960" height="720"></div>
+          <div class="offer__content">
+            <div class="offer__price">120</div>
+            <div class="offer__cur">جنيه</div>
+            <div class="offer__was">بدل 160 جنيه</div>
+            <h3 class="offer__name">عرض القرمشة</h3>
+            <ul class="offer__list">
+              <li>٤ قطع فراخ كريسبي</li>
+              <li>بطاطس</li>
+              <li>تومية عادية وتومية سبايسي</li>
+            </ul>
+          </div>
         </article>
       </div>
-      <p class="note">العروض بتتغير على صفحتهم، فاسأل على 01282888872 على العرض اللي ساري دلوقتي.</p>
+      <p class="note">صور الأكل للتوضيح؛ العروض والأسعار كما نُشرت وقد تتغير.</p>
     </div>
   </section>
   <section class="sec menu theme-dark" id="menu" aria-labelledby="menu-title">
@@ -599,7 +638,7 @@ html { scroll-behavior: auto; }
         <span class="kicker">المنيو</span>
         <h2 id="menu-title">اللي بتلاقيه عندنا</h2>
         <p class="sec__lead">ساندوتشات ووجبات وأطباق شامية، كلها بتتعمل في المحل.</p>
-        <p class="menu__illustrative-note">صور الأطباق الحالية توضيحية للتصميم، وتتبدل بصور المطعم بعد موافقة صاحبه.</p>
+
       </div>
       <div class="menu-group">
         <div class="menu-group__head">
@@ -643,7 +682,7 @@ html { scroll-behavior: auto; }
           <li>عيش ورز</li>
         </ul>
       </div>
-      <p class="note">الأسعار بتتظبط مع العروض، فالأفضل تسأل على الرقم قبل ما تطلب.</p>
+
     </div>
   </section>
 
